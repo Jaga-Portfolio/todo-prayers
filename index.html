@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feet of Good News • Mission Prayer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="verse-card">
+        <p class="eyebrow">Missionary-Focused Prayer App</p>
+        <h1>"How beautiful are the feet of those who bring good news!"</h1>
+        <p class="reference">Romans 10:15</p>
+        <p>
+          Set one daily reminder and pray at least 5 minutes for missionaries
+          serving in difficult places around the world.
+        </p>
+      </section>
+
+      <section id="notificationBar" class="notification hidden" aria-live="polite">
+        <div>
+          <strong>Prayer Check-in</strong>
+          <p>Did you pray today for missionaries?</p>
+        </div>
+        <div class="notification-actions">
+          <button id="yesBtn" class="btn btn-primary">Yes, I prayed</button>
+          <button id="laterBtn" class="btn btn-ghost">Remind me later</button>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="stat-card streak-card">
+          <h2>Current Streak</h2>
+          <p id="streakCount" class="streak-value">0</p>
+          <p class="muted">days in a row</p>
+          <div class="progress-shell">
+            <div id="streakProgress" class="progress-bar"></div>
+          </div>
+          <p id="nextTrophyHint" class="muted"></p>
+        </article>
+
+        <article class="stat-card">
+          <h2>Level</h2>
+          <p id="levelValue" class="level-value">Seed</p>
+          <p class="muted">Grow by staying faithful daily.</p>
+          <p id="graceStatus" class="grace-status"></p>
+        </article>
+      </section>
+
+      <section class="controls-card">
+        <h2>Reminder Settings</h2>
+        <div class="controls-grid">
+          <label>
+            Daily reminder time
+            <input type="time" id="reminderTime" />
+          </label>
+
+          <label>
+            Remind me this many minutes before
+            <select id="leadMinutes">
+              <option value="0">At exact time</option>
+              <option value="5">5 minutes before</option>
+              <option value="10">10 minutes before</option>
+              <option value="15">15 minutes before</option>
+              <option value="30">30 minutes before</option>
+            </select>
+          </label>
+
+          <button id="saveSettingsBtn" class="btn btn-primary">Save Reminder</button>
+        </div>
+      </section>
+
+      <section class="missionary-card">
+        <h2>Mission Focus Today</h2>
+        <p id="missionaryFocus"></p>
+      </section>
+
+      <section class="trophies-card">
+        <h2>Trophy Track</h2>
+        <div id="trophiesGrid" class="trophies-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
