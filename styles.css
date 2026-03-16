@@ -1,0 +1,201 @@
+:root {
+  --bg: #f6f8ff;
+  --card: #ffffff;
+  --ink: #1f2333;
+  --muted: #5d6478;
+  --accent: #2f7eff;
+  --accent-soft: #d9e7ff;
+  --success: #1aa55b;
+  --warning: #f59e0b;
+  --ring: rgba(47, 126, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #f4f7ff 0%, #eef3ff 100%);
+  color: var(--ink);
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.verse-card,
+.notification,
+.stat-card,
+.controls-card,
+.missionary-card,
+.trophies-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(31, 35, 51, 0.08);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.reference,
+.muted {
+  color: var(--muted);
+}
+
+.notification {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--accent-soft);
+}
+
+.hidden {
+  display: none;
+}
+
+.notification-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.streak-value {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+  color: var(--success);
+}
+
+.level-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+.progress-shell {
+  height: 12px;
+  background: #edf1ff;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #2f7eff, #00b3ff);
+  transition: width 0.4s ease;
+}
+
+.controls-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid #d5dbef;
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: #eef2ff;
+  color: #334155;
+}
+
+.grace-status {
+  margin: 0;
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.trophies-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.trophy {
+  border: 1px solid #e4e8f6;
+  border-radius: 12px;
+  padding: 0.75rem;
+  text-align: center;
+  background: #f9fbff;
+}
+
+.trophy.unlocked {
+  border-color: #8ec5ff;
+  background: #ebf5ff;
+}
+
+@media (max-width: 640px) {
+  .notification {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .notification-actions {
+    width: 100%;
+  }
+
+  .notification-actions .btn {
+    flex: 1;
+  }
+}
